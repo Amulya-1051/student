@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Student Object</title>
+</head>
+
+<body>
+
+<h2>Open Console (F12) to see the output</h2>
+
+<script>
+function createStudent() {
+
+    let name = prompt("Enter the student's name:");
+    let grade = prompt("Enter the student's grade:");
+    let subjects = prompt("Enter subjects separated by commas:");
+
+    if (!name || !grade || !subjects) {
+        alert("Please enter all details");
+        return null;
+    }
+
+    let student = {
+        name: name,
+        grade: parseInt(grade),
+        subjects: subjects.split(',').map(s => s.trim())
+    };
+
+    return student;
+}
+
+function displayInfo(student) {
+
+    console.log("Student Details:");
+
+    for (let key in student) {
+        console.log(key + ": " + student[key]);
+    }
+
+    console.log("Passed:", student.passed ? "Yes" : "No");
+
+    document.write("<h3>Student Details</h3>");
+    document.write("Name: " + student.name + "<br>");
+    document.write("Grade: " + student.grade + "<br>");
+    document.write("Subjects: " + student.subjects + "<br>");
+    document.write("Passed: " + (student.passed ? "Yes" : "No"));
+}
+
+let student = createStudent();
+
+if (student) {
+    student.passed = student.grade >= 40;
+    displayInfo(student);
+}
+</script>
+
+</body>
+</html>

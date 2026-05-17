@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Listener Example</title>
+</head>
+<body>
+     <button id="clickButton">Click me</button>
+
+     <img id="exampleImage" src="https://media.gettyimages.com/id/2093847775/photo/narrow-alley-in-chania-historic-old-town-crete-island-greece.jpg?s=612x612&w=0&k=20&c=hmisZOOmaJ8X62bS7sXBdTTGAuW_Vph8B_8Vf30MX9U=" alt="Example Image" width="200">
+
+     <script>
+        //Event listener for the button click
+        document.getElementB
+        yId('clickButton').addEventListener('click', function(){
+            console.log("Button clicked!");
+        });
+
+        //Event listener for mouseover on the image to change its border color
+        document.getElementById('exampleImage').addEventListener('mouseover', function(){
+            this.style.border = '5px solid red';
+        });
+
+        //Event listener to log the key pressed by the user
+        document.addEventListener('keydown', function(event){
+            console.log("Key pressed: "+ event.key);
+        });
+
+        //Event listener for mouseout on the image to change its border color
+        document.getElementById('exampleImage').addEventListener('mouseout', function(){
+            this.style.border = 'none' //remove the border
+        });
+
+     </script>
+</body>
+</html>

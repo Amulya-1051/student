@@ -1,0 +1,64 @@
+
+<html>
+<head>
+    <title>String Manipulation</title>
+</head>
+
+<body>
+<script>
+    // Function to check if a string is a palindrome (method 1)
+    function isPalindrome1(str) {
+        for (let i = 0; i < str.length / 2; i++) {
+            if (str.charAt(i) != str.charAt(str.length - 1 - i)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Function to check palindrome (method 2)
+    function isPalindrome(str) {
+        let cleanedStr = str.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+        return cleanedStr === cleanedStr.split('').reverse().join('');
+    }
+
+    // Read string from user
+    let userInput = prompt("Enter a string:");
+
+    // Handle cancel or empty input
+    if (userInput !== null) {
+
+        let lengthOfString = userInput.length;
+
+        // Extract 'JavaScript' if present
+        let extractedWord = userInput.includes("JavaScript")
+            ? userInput.substring(
+                userInput.indexOf("JavaScript"),
+                userInput.indexOf("JavaScript") + "JavaScript".length
+              )
+            : "JavaScript not found";
+
+        // Replace word
+        let newString = userInput.replace("JavaScript", "TypeScript");
+
+        // Palindrome check
+        let palindromeCheck = isPalindrome(userInput);
+
+        // Console output
+        console.log("New String after Replacement:", newString);
+
+        // Alert output
+        alert(
+            "Length: " + lengthOfString +
+            "\nExtracted Word: " + extractedWord +
+            "\nNew String: " + newString +
+            "\nPalindrome: " + palindromeCheck
+        );
+
+    } else {
+        alert("No input provided!");
+    }
+</script>
+
+</body>
+</html>
